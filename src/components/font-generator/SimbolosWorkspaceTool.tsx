@@ -7,11 +7,16 @@ import {
   MASTER_CATEGORIES,
   GENERAL_SYMBOLS,
   READY_COMBOS,
+  TEXT_SYMBOL_CATEGORIES,
+  EMOJI_SYMBOL_CATEGORIES,
+  getBalancedTextSymbols,
+  getEmojiSymbols,
+  getKaomojiSymbols,
   searchMasterSymbols,
 } from '@/lib/unicode/generalSymbolsData';
 import { copyText } from '@/lib/clipboard';
 
-type ViewMode = 'simbolos' | 'combos' | 'favoritos' | 'recientes';
+type ViewMode = 'simbolos' | 'emojis' | 'kaomoji' | 'combos' | 'favoritos' | 'recientes';
 
 export const SimbolosWorkspaceTool: React.FC = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('simbolos');
@@ -141,12 +146,26 @@ export const SimbolosWorkspaceTool: React.FC = () => {
     }
   };
 
-  // Compute displayed symbols
-  const filteredSymbols = useMemo(() => {
-    return searchMasterSymbols(searchQuery, activeCategory);
-  }, [searchQuery, activeCategory]);
+  // Compute displayed symbols based on active mode, category, and search query
+  const balancedTextSymbols = useMemo(() => getBalancedTextSymbols(), []);
+  const emojiSymbols = useMemo(() => getEmojiSymbols(), []);
+  const kaomojiSymbols = useMemo(() => getKaomojiSymbols(), []);
 
   const displayedSymbols: GeneralSymbol[] = useMemo(() => {
+    if (searchQuery.trim()) {
+      const results = searchMasterSymbols(searchQuery, activeCategory);
+      if (viewMode === 'emojis') {
+        return results.filter(s => EMOJI_SYMBOL_CATEGORIES.has(s.category));
+      }
+      if (viewMode === 'kaomoji') {
+        return results.filter(s => s.category === 'kaomoji');
+      }
+      if (viewMode === 'favoritos') {
+        return results.filter(s => favorites.includes(s.char));
+      }
+      return results;
+    }
+
     if (viewMode === 'favoritos') {
       return GENERAL_SYMBOLS.filter(s => favorites.includes(s.char));
     }
@@ -163,18 +182,62 @@ export const SimbolosWorkspaceTool: React.FC = () => {
         };
       });
     }
-    return filteredSymbols;
-  }, [viewMode, favorites, recentSymbols, filteredSymbols]);
+    if (viewMode === 'kaomoji') {
+      return kaomojiSymbols;
+    }
+    if (viewMode === 'emojis') {
+      if (activeCategory === 'todos') return emojiSymbols;
+      return emojiSymbols.filter(s => s.category === activeCategory);
+    }
 
-  // Categories list with active counts
+    // Default: 'simbolos' mode — text symbols from diverse categories first
+    if (activeCategory === 'todos') return balancedTextSymbols;
+    return GENERAL_SYMBOLS.filter(s => s.category === activeCategory);
+  }, [
+    viewMode,
+    activeCategory,
+    searchQuery,
+    favorites,
+    recentSymbols,
+    balancedTextSymbols,
+    emojiSymbols,
+    kaomojiSymbols,
+  ]);
+
+  // Mode-relevant category pills (avoid empty or irrelevant filters)
   const categoryPills = useMemo(() => {
-    return MASTER_CATEGORIES.map(cat => ({
-      ...cat,
-      count: cat.id === 'todos' 
-        ? GENERAL_SYMBOLS.length 
-        : GENERAL_SYMBOLS.filter(s => s.category === cat.id).length
-    }));
-  }, []);
+    if (viewMode === 'simbolos') {
+      return MASTER_CATEGORIES.filter(
+        cat => cat.id === 'todos' || TEXT_SYMBOL_CATEGORIES.has(cat.id)
+      ).map(cat => ({
+        ...cat,
+        count:
+          cat.id === 'todos'
+            ? balancedTextSymbols.length
+            : GENERAL_SYMBOLS.filter(s => s.category === cat.id).length,
+      }));
+    }
+    if (viewMode === 'emojis') {
+      return MASTER_CATEGORIES.filter(
+        cat => cat.id === 'todos' || EMOJI_SYMBOL_CATEGORIES.has(cat.id)
+      ).map(cat => ({
+        ...cat,
+        count:
+          cat.id === 'todos'
+            ? emojiSymbols.length
+            : GENERAL_SYMBOLS.filter(s => s.category === cat.id).length,
+      }));
+    }
+    return [];
+  }, [viewMode, balancedTextSymbols.length, emojiSymbols.length]);
+
+  const handleModeChange = (nextMode: ViewMode) => {
+    setViewMode(nextMode);
+    setActiveCategory('todos');
+    if (nextMode !== 'simbolos' && nextMode !== 'emojis' && nextMode !== 'kaomoji') {
+      setSearchQuery('');
+    }
+  };
 
   return (
     <div className="font-generator mb-10" style={{ minWidth: 0, maxWidth: '100%' }} aria-label="Herramienta de Símbolos para Copiar y Pegar">
@@ -275,28 +338,55 @@ export const SimbolosWorkspaceTool: React.FC = () => {
                 value={searchQuery}
                 onChange={e => {
                   setSearchQuery(e.target.value);
-                  if (viewMode !== 'simbolos') setViewMode('simbolos');
+                  if (viewMode === 'combos' || viewMode === 'recientes') {
+                    setViewMode('simbolos');
+                  }
                 }}
                 placeholder="Buscar símbolo o emoji... (ej. estrella, corazón, fuego)"
                 className="font-search__input"
               />
             </div>
 
-            {/* View Mode Switcher */}
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+            {/* View Mode Switcher (6 modes) */}
+            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }} role="tablist" aria-label="Modos de navegación">
               <button
                 type="button"
                 className="font-filters__chip"
                 aria-pressed={viewMode === 'simbolos'}
-                onClick={() => { setViewMode('simbolos'); setSearchQuery(''); }}
+                onClick={() => {
+                  handleModeChange('simbolos');
+                  setSearchQuery('');
+                }}
               >
-                ✦ Símbolos & Emojis
+                ♡ Símbolos
+              </button>
+              <button
+                type="button"
+                className="font-filters__chip"
+                aria-pressed={viewMode === 'emojis'}
+                onClick={() => {
+                  handleModeChange('emojis');
+                  setSearchQuery('');
+                }}
+              >
+                😊 Emojis
+              </button>
+              <button
+                type="button"
+                className="font-filters__chip"
+                aria-pressed={viewMode === 'kaomoji'}
+                onClick={() => {
+                  handleModeChange('kaomoji');
+                  setSearchQuery('');
+                }}
+              >
+                (◕‿◕) Kaomoji
               </button>
               <button
                 type="button"
                 className="font-filters__chip"
                 aria-pressed={viewMode === 'combos'}
-                onClick={() => setViewMode('combos')}
+                onClick={() => handleModeChange('combos')}
               >
                 ✨ Combinaciones ({READY_COMBOS.length})
               </button>
@@ -304,7 +394,7 @@ export const SimbolosWorkspaceTool: React.FC = () => {
                 type="button"
                 className="font-filters__chip"
                 aria-pressed={viewMode === 'favoritos'}
-                onClick={() => setViewMode('favoritos')}
+                onClick={() => handleModeChange('favoritos')}
               >
                 ★ Favoritos ({favorites.length})
               </button>
@@ -312,16 +402,16 @@ export const SimbolosWorkspaceTool: React.FC = () => {
                 type="button"
                 className="font-filters__chip"
                 aria-pressed={viewMode === 'recientes'}
-                onClick={() => setViewMode('recientes')}
+                onClick={() => handleModeChange('recientes')}
               >
                 🕒 Recientes
               </button>
             </div>
           </div>
 
-          {/* Category Chips (when in 'simbolos' mode) */}
-          {viewMode === 'simbolos' && (
-            <div className="font-filters" role="toolbar" aria-label="Categorías de símbolos" style={{ width: '100%', minWidth: 0 }}>
+          {/* Category Chips (only when mode has relevant categories) */}
+          {(viewMode === 'simbolos' || viewMode === 'emojis') && categoryPills.length > 0 && (
+            <div className="font-filters" role="toolbar" aria-label="Categorías disponibles" style={{ width: '100%', minWidth: 0 }}>
               {categoryPills.map(cat => {
                 const isActive = activeCategory === cat.id && !searchQuery;
                 return (

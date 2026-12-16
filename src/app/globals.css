@@ -5056,4 +5056,88 @@ footer a {
   margin: 0 0 1.25rem;
 }
 
+/* ── Scoped Print Sheet for Abecedario Cursivo ── */
+
+.print-alphabet-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body:has(.print-alphabet-sheet) > header,
+  body:has(.print-alphabet-sheet) > footer,
+  body:has(.print-alphabet-sheet) .hero-saas,
+  body:has(.print-alphabet-sheet) .content-article,
+  body:has(.print-alphabet-sheet) .internal-links,
+  body:has(.print-alphabet-sheet) .no-print,
+  body:has(.print-alphabet-sheet) .toast {
+    display: none !important;
+  }
+
+  body:has(.print-alphabet-sheet) .page-shell {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-alphabet-sheet {
+    display: block !important;
+    color: #0f172a;
+    background: #ffffff;
+  }
+
+  .print-alphabet-sheet__header {
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+  }
+
+  .print-alphabet-sheet__title {
+    font-size: 18pt;
+    font-weight: 800;
+    margin: 0 0 3pt 0;
+    color: #0f172a;
+  }
+
+  .print-alphabet-sheet__meta {
+    font-size: 9.5pt;
+    color: #475569;
+    margin: 0;
+  }
+
+  .print-alphabet-sheet__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8pt;
+  }
+
+  .print-alphabet-sheet__cell {
+    border: 1pt solid #cbd5e1;
+    border-radius: 6pt;
+    padding: 8pt 6pt;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-alphabet-sheet__label {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4pt;
+  }
+
+  .print-alphabet-sheet__chars {
+    display: flex;
+    justify-content: center;
+    gap: 10pt;
+    font-size: 18pt;
+    line-height: 1.25;
+    color: #0f172a;
+  }
+}
+
 

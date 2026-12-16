@@ -12,7 +12,8 @@ export type AestheticVibeId =
   | 'ocean'
   | 'nature'
   | 'romantic'
-  | 'minimal';
+  | 'minimal'
+  | 'baddie';
 
 export interface AestheticVibe {
   id: AestheticVibeId;
@@ -43,6 +44,10 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
     symbols: ['୨୧', '𐙚', '♡', '⋆', '✧', 'ʚɞ', '˚₊·'],
     combos: [
       '🎀 🩰 🤍',
+      '🎀 🪞 🌷',
+      '୨୧ 🩰 🩷',
+      '💌 🦢 ✧',
+      '𐙚 🍓 🤍',
       '🦢 🎀 🕯️',
       '💌 🌷 🩷',
       '🎀 🪞 🦢',
@@ -53,17 +58,21 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
       '🍰 🎀 🩰 🩷',
       '🪞 🌷 🕯️ 🦢',
     ],
-    tags: ['lazo', 'coquette', 'rosa', 'ballet', 'cisne', 'tierno', 'chica', 'vintage'],
+    tags: ['lazo', 'mono', 'cinta', 'coquette', 'rosa', 'ballet', 'cisne', 'tierno', 'chica', 'vintage'],
   },
   {
     id: 'soft',
     name: 'Soft y Cute',
     icon: '🌸',
     description: 'Tonos pasteles, ositos, nubes, flores y dulzura visual.',
-    emojis: ['🌸', '🧸', '🫧', '☁️', '🩷', '🌷', '🍓', '🐰', '🤍', '🦋', '✨', '🍰', '🧁'],
+    emojis: ['🌸', '🧸', '🫧', '☁️', '🩷', '🌷', '🍓', '🐰', '🤍', '🦋', '✨', '🍰', '🧁', '🐻', '🍯', '🌼', '🍒', '🐱', '🐥'],
     symbols: ['❀', '⋆', '✿', '｡:°', '♡', '⋆｡°✩', '˗ˏˋ ♡ ˎˊ˗'],
     combos: [
       '🌸 🧸 🫧',
+      '🐰 🍓 🧸',
+      '🐻 🍯 🌼',
+      '🍒 🐱 🎀',
+      '🐥 🌷 🫧',
       '☁️ 🩷 🌷',
       '🍓 🎀 🧸',
       '🌷 🐰 🤍',
@@ -74,17 +83,21 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
       '🐰 ☁️ 🫧 🌷',
       '🌸 ⋆ 🧸 ⋆ 🌸',
     ],
-    tags: ['soft', 'cute', 'oso', 'nube', 'flores', 'dulce', 'tierno', 'pastel'],
+    tags: ['soft', 'cute', 'kawaii', 'oso', 'osito', 'peluche', 'conejo', 'fresa', 'miel', 'nube', 'flores', 'dulce', 'tierno', 'pastel'],
   },
   {
     id: 'celestial',
     name: 'Celestial',
     icon: '🌙',
     description: 'Lunas, estrellas, planetas, galaxias y noche mágica.',
-    emojis: ['🌙', '⭐', '✨', '🪐', '☁️', '💫', '🌌', '🔮', '🦋', '🌠', '🌑', '🪽'],
+    emojis: ['🌙', '⭐', '✨', '🪐', '☁️', '💫', '🌌', '🔮', '🦋', '🌠', '🌑', '🪽', '🩵'],
     symbols: ['☾', '⋆', '✦', '✧', '⋆｡°✩', '✩', '★', '༊*·˚'],
     combos: [
       '🌙 ✨ 🪐',
+      '🌙 🪐 💫',
+      '☾ ✦ 🌌',
+      '⭐ ☁️ 🪐',
+      '⋆ 🌙 🩵',
       '☁️ 🌙 ⭐',
       '🌌 💫 🌙',
       '🔮 ✨ 🪐',
@@ -95,17 +108,21 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
       '⭐ 🌙 🔮 ✨',
       '⋆｡°✩ 🌙 🪐 ✩°｡⋆',
     ],
-    tags: ['luna', 'estrellas', 'cielo', 'noche', 'planeta', 'espacio', 'galaxia', 'magia'],
+    tags: ['luna', 'estrellas', 'brillo', 'destellos', 'cielo', 'noche', 'planeta', 'espacio', 'galaxia', 'magia', 'celestial'],
   },
   {
     id: 'dark-academia',
     name: 'Dark Academia',
     icon: '📚',
     description: 'Libros, café, velas, lluvia, arquitectura y estudio clásico.',
-    emojis: ['📚', '☕', '🕯️', '🖋️', '🦉', '🏛️', '🌧️', '🖤', '📜', '📖', '🕰️', '♟️', '🎻'],
+    emojis: ['📚', '☕', '🕯️', '🖋️', '🦉', '🏛️', '🌧️', '🖤', '📜', '📖', '🕰️', '♟️', '🎻', '🪶', '🍂', '🤎'],
     symbols: ['†', '·', '✒', '❖', '⚜', '✧'],
     combos: [
       '📚 ☕ 🕯️',
+      '📜 🕯️ 🪶',
+      '📚 🍂 ☕',
+      '🕰️ 📖 🤎',
+      '🖋️ 🏛️ 🌧️',
       '📖 🖋️ 🌧️',
       '🏛️ 📚 🕯️',
       '☕ 📜 🖤',
@@ -123,10 +140,14 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
     name: 'Cottagecore',
     icon: '🍄',
     description: 'Naturaleza rural, setas, cestas campestres, té y flores silvestres.',
-    emojis: ['🍄', '🌿', '🧺', '🌻', '🐝', '🍓', '🌾', '🫖', '🌼', '🐌', '🍞', '🍯', '🐸', '🪵'],
+    emojis: ['🍄', '🌿', '🧺', '🌻', '🐝', '🍓', '🌾', '🫖', '🌼', '🐌', '🍞', '🍯', '🐸', '🪵', '🌱'],
     symbols: ['☘', '✿', '𓇢𓆸', 'ꕥ', '❀', '⋆'],
     combos: [
       '🍄 🌿 🧺',
+      '🧺 🌼 🍯',
+      '🍓 🌻 🐝',
+      '🍄 🐌 🌱',
+      '🫖 🍞 🌿',
       '🌻 🐝 🌾',
       '🍓 🌿 🫖',
       '🌼 🧺 🐌',
@@ -144,10 +165,14 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
     name: 'Y2K',
     icon: '🪩',
     description: 'Estética retro digital, discoteca, nostalgia de los 2000s y brillo.',
-    emojis: ['🪩', '💿', '🎧', '📸', '⭐', '💖', '👾', '💫', '🕶️', '💅', '🛸', '⚡'],
+    emojis: ['🪩', '💿', '🎧', '📸', '⭐', '💖', '👾', '💫', '🕶️', '💅', '🛸', '⚡', '💻', '💜', '🛼', '✨'],
     symbols: ['★', '✦', '✮', '˚₊·', '✰', '✧'],
     combos: [
       '🪩 💿 ⭐',
+      '💿 🪩 🎧',
+      '📸 💖 ⭐',
+      '💻 👾 💜',
+      '🛼 ✨ 💿',
       '🎧 💖 📸',
       '💿 🩷 ✨',
       '👾 ⭐ 🎧',
@@ -165,10 +190,14 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
     name: 'Dark',
     icon: '🖤',
     description: 'Corazones negros, cadenas, lunas sombrías y flores marchitas.',
-    emojis: ['🖤', '🌙', '🥀', '⛓️', '🌑', '🦇', '🔮', '🌧️', '🕷️', '🕯️', '💀', '🗡️'],
-    symbols: ['†', '☠', '☾', '🕷', '⛓', '❖'],
+    emojis: ['🖤', '🌙', '🥀', '⛓️', '🌑', '🦇', '🔮', '🌧️', '🕷️', '🕯️', '💀', '🗡️', '🕸️'],
+    symbols: ['†', '☠', '☾', '🕷', '⛓', '❖', '✦', '♠'],
     combos: [
       '🖤 🌙 🥀',
+      '🕸️ 🖤 🥀',
+      '🌑 🦇 ✦',
+      '🕯️ ⛓️ 🌙',
+      '♠ 🥀 🖤',
       '⛓️ 🖤 🌑',
       '🥀 🕯️ 🖤',
       '🦇 🌙 🖤',
@@ -186,10 +215,14 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
     name: 'Ocean',
     icon: '🌊',
     description: 'Olas, conchas, delfines, agua cristalina y brisa marina.',
-    emojis: ['🐚', '🌊', '🫧', '🐬', '🪸', '🦢', '☀️', '🏝️', '🐠', '🐋', '🥥', '💙'],
+    emojis: ['🐚', '🌊', '🫧', '🐬', '🪸', '🦢', '☀️', '🏝️', '🐠', '🐋', '🥥', '💙', '🩵', '🪼', '✨'],
     symbols: ['𓇼', '𓆉', '∘°', '≋', '✧', '⋆'],
     combos: [
       '🐚 🌊 🫧',
+      '🐚 🫧 🪸',
+      '🌊 🐬 🩵',
+      '🪼 🐚 ✨',
+      '🐠 🌊 ☀️',
       '🌊 🐬 💙',
       '🫧 🐚 🪸',
       '🐬 🫧 🌊 🐚',
@@ -200,17 +233,21 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
       '🌊 🐋 💙 🫧',
       '☀️ 🏝️ 🐚 🌊',
     ],
-    tags: ['mar', 'playa', 'agua', 'delfin', 'concha', 'azul', 'verano', 'olas'],
+    tags: ['mar', 'oceano', 'playa', 'agua', 'delfin', 'concha', 'azul', 'verano', 'olas'],
   },
   {
     id: 'nature',
     name: 'Nature',
     icon: '🌿',
     description: 'Hojas verdes, té verde, plantas, frescura botánica y calma.',
-    emojis: ['🌿', '🍃', '🍀', '🌱', '🐢', '🍵', '🌲', '🌸', '🍂', '🌵', '🪴', '🎋'],
+    emojis: ['🌿', '🍃', '🍀', '🌱', '🐢', '🍵', '🌲', '🌸', '🍂', '🌵', '🪴', '🎋', '🍄', '🌻', '🐝', '🦋', '🌼', '🌷', '☀️'],
     symbols: ['☘', '⚘', '𓇢', '🌱', '❀', '·'],
     combos: [
       '🌿 🍵 🍃',
+      '🌱 🍄 🌻',
+      '🍃 🐝 🌿',
+      '🦋 🌼 🌱',
+      '🌷 🪴 ☀️',
       '🍀 🌱 🐢',
       '🍃 🌿 ☁️',
       '🌱 🍃 🌿 🍵',
@@ -221,17 +258,21 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
       '🐢 🍃 🌿 🌱',
       '🌸 🌿 🍃 🪴',
     ],
-    tags: ['verde', 'planta', 'hoja', 'te', 'calma', 'botanica', 'fresco', 'zen'],
+    tags: ['verde', 'naturaleza', 'planta', 'hoja', 'te', 'calma', 'botanica', 'fresco', 'zen', 'mariposa'],
   },
   {
     id: 'romantic',
     name: 'Romantic',
     icon: '💕',
     description: 'Cartas de amor, rosas rojas, flechas de cupido y romance.',
-    emojis: ['💌', '🌹', '💖', '🏹', '🌷', '💍', '🍫', '🥂', '🕊️', '💕', '💋', '❤️'],
+    emojis: ['💌', '🌹', '💖', '🏹', '🌷', '💍', '🍫', '🥂', '🕊️', '💕', '💋', '❤️', '✨', '🩷', '💐', '🥰', '🌸'],
     symbols: ['♡', '❦', '❧', 'ʚɞ', 'ღ', '♥'],
     combos: [
       '💌 🌷 🩷',
+      '🌹 💌 ✨',
+      '❤️ 🌷 ♡',
+      '🩷 🕊️ 💐',
+      '🥰 🌸 💕',
       '🎀 💌 🌷',
       '🌹 🕊️ 🤍',
       '💌 🏹 💖',
@@ -253,6 +294,10 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
     symbols: ['·', '⋆', '♡', '✦', '✧', '—'],
     combos: [
       '🤍 ✨',
+      '🤍 🕊️',
+      '⋆ ☁️',
+      '🌿 ♡',
+      '✧ 🌙',
       '🌙 ☁️',
       '🎀 🤍',
       '🌿 ☁️',
@@ -265,7 +310,26 @@ export const AESTHETIC_VIBES: AestheticVibe[] = [
       '🫧 🤍',
       '🕯️ ✨',
     ],
-    tags: ['minimalista', 'simple', 'corto', 'dos emojis', 'limpio', 'elegante'],
+    tags: ['minimal', 'minimalista', 'simple', 'corto', 'dos emojis', 'limpio', 'elegante', 'blanco'],
+  },
+  {
+    id: 'baddie',
+    name: 'Baddie',
+    icon: '🕶️',
+    description: 'Estética llamativa con moda, lujo, brillo y actitud.',
+    emojis: ['🕶️', '💋', '🖤', '💎', '🔥', '👑', '⭐', '💄', '💅', '🐆', '✨', '⚡'],
+    symbols: ['★', '✦', '✧', '⚡', '♡', '❖'],
+    combos: [
+      '🕶️ 💋 🖤',
+      '💎 🔥 👑',
+      '🖤 ⭐ 💄',
+      '💅 🐆 ✨',
+      '🕶️ 🖤 💋',
+      '💅 💎 ✨',
+      '🐆 👑 🔥',
+      '⭐ 💄 🖤',
+    ],
+    tags: ['baddie', 'moda', 'lujo', 'brillo', 'actitud', 'fuego', 'reina', 'negro'],
   },
 ];
 
@@ -306,18 +370,107 @@ export const AESTHETIC_COLOR_PALETTES = [
     emojis: ['🌿', '🍃', '🍀', '🌱', '🐢', '🍵', '🌲', '🍏', '🥑', '🐸'],
     combos: ['🌿 🍵 🍃', '🍀 🌱 🐢', '🍃 🌿 ☁️', '🌱 🍃 🌿 🍵'],
   },
+  {
+    id: 'morado',
+    name: 'Morado',
+    colorHex: '#a855f7',
+    emojis: ['💜', '🪻', '🔮', '🍇', '🦄', '👾', '🌙', '✨', '☂️', '🦋'],
+    combos: ['💜 🌙 ✨', '🪻 ☁️ 🤍', '🍇 💜 ⋆', '🔮 💜 ✨ 🌙'],
+  },
 ] as const;
 
-// Flattened ready-made gallery items
-export const ALL_READY_COMBOS: ReadyComboItem[] = AESTHETIC_VIBES.flatMap(vibe =>
-  vibe.combos.map((combo, idx) => ({
-    id: `${vibe.id}-${idx}`,
-    combo,
-    vibe: vibe.id,
-    vibeName: vibe.name,
-    tags: [...vibe.tags, vibe.id],
-  }))
-);
+// Spanish search aliases for individual emojis and symbols
+export const EMOJI_SEARCH_ALIASES: Record<string, string[]> = {
+  '🎀': ['lazo', 'mono', 'coquette', 'cinta', 'rosa'],
+  '🌙': ['luna', 'noche', 'celestial'],
+  '✨': ['brillo', 'destellos', 'estrellas', 'sparkle'],
+  '🤍': ['corazon blanco', 'blanco', 'minimal', 'corazon'],
+  '🦋': ['mariposa', 'naturaleza', 'cute'],
+  '🌸': ['flor', 'flores', 'rosa', 'soft', 'cerezo'],
+  '🧸': ['osito', 'oso', 'peluche', 'kawaii', 'cute'],
+  '🖤': ['corazon negro', 'dark', 'oscuro', 'negro', 'corazon'],
+  '🐚': ['concha', 'playa', 'oceano', 'mar'],
+  '💿': ['disco', 'cd', 'retro', 'y2k', 'musica'],
+  '♡': ['corazon', 'simbolo', 'corazon de texto'],
+  '🌷': ['tulipan', 'flor', 'flores', 'primavera', 'rosa'],
+  '🐰': ['conejo', 'conejito', 'kawaii', 'cute'],
+  '🐻': ['oso', 'osito', 'kawaii', 'miel'],
+  '🐱': ['gato', 'gatito', 'kawaii', 'cute'],
+  '🐥': ['pollito', 'kawaii', 'cute'],
+  '🍓': ['fresa', 'fruta', 'cute', 'coquette'],
+  '🩰': ['ballet', 'zapatillas', 'coquette', 'rosa'],
+  '🦢': ['cisne', 'coquette', 'blanco'],
+  '🪞': ['espejo', 'coquette'],
+  '💌': ['carta', 'amor', 'romantico', 'sobre'],
+  '🕯️': ['vela', 'academia', 'dark', 'otono'],
+  '📚': ['libros', 'estudiar', 'academia', 'lectura'],
+  '☕': ['cafe', 'taza', 'academia', 'otono', 'invierno'],
+  '🍄': ['seta', 'hongo', 'cottagecore', 'bosque', 'otono'],
+  '🌻': ['girasol', 'flor', 'verano', 'campo'],
+  '🌿': ['hoja', 'planta', 'naturaleza', 'verde'],
+  '🌊': ['ola', 'mar', 'oceano', 'playa', 'agua'],
+  '🐬': ['delfin', 'mar', 'oceano', 'azul'],
+  '🪼': ['medusa', 'oceano', 'mar'],
+  '🕶️': ['gafas', 'lentes', 'baddie', 'verano'],
+  '💋': ['beso', 'labios', 'baddie', 'romantico'],
+  '💎': ['diamante', 'baddie', 'lujo', 'azul'],
+  '👑': ['corona', 'reina', 'baddie'],
+  '💅': ['unas', 'manicura', 'baddie'],
+  '💜': ['corazon morado', 'morado', 'lila', 'purpura', 'corazon'],
+  '🪻': ['jacinto', 'lavanda', 'lila', 'morado', 'flor'],
+  '🔮': ['bola de cristal', 'morado', 'magia', 'celestial'],
+  '🍇': ['uvas', 'morado', 'lila'],
+  '🦄': ['unicornio', 'morado', 'lila'],
+  '❄️': ['copo de nieve', 'nieve', 'invierno', 'frio'],
+  '🍁': ['hoja de arce', 'otono'],
+  '🍉': ['sandia', 'verano'],
+  '☁️': ['nube', 'cielo', 'blanco', 'soft'],
+  '🕊️': ['paloma', 'paz', 'blanco', 'minimal'],
+  '🥀': ['rosa marchita', 'dark', 'oscuro'],
+  '🦇': ['murcielago', 'dark', 'noche'],
+  '🕸️': ['telarana', 'dark'],
+  '🪩': ['bola de disco', 'fiesta', 'y2k'],
+  '🎧': ['auriculares', 'musica', 'y2k'],
+  '📸': ['camara', 'foto', 'y2k'],
+  '👾': ['alien', 'retro', 'videojuego', 'y2k'],
+  '🛼': ['patin', 'patines', 'retro', 'y2k'],
+  '✧': ['estrella', 'destello', 'simbolo'],
+  '✦': ['estrella', 'brillo', 'simbolo'],
+  '⋆': ['estrella', 'simbolo'],
+  '☾': ['luna', 'simbolo', 'celestial'],
+  '୨୧': ['lazo', 'coquette', 'simbolo'],
+  '𐙚': ['lazo', 'coquette', 'simbolo'],
+};
+
+function normalizeSearchText(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function buildBalancedReadyCombos(): ReadyComboItem[] {
+  const maxLen = Math.max(...AESTHETIC_VIBES.map(v => v.combos.length));
+  const seen = new Set<string>();
+  const balanced: ReadyComboItem[] = [];
+
+  for (let i = 0; i < maxLen; i++) {
+    for (const vibe of AESTHETIC_VIBES) {
+      const combo = vibe.combos[i];
+      if (!combo || seen.has(combo)) continue;
+      seen.add(combo);
+      balanced.push({
+        id: `${vibe.id}-${i}`,
+        combo,
+        vibe: vibe.id,
+        vibeName: vibe.name,
+        tags: [...vibe.tags, vibe.id],
+      });
+    }
+  }
+
+  return balanced;
+}
+
+// Flattened, deduplicated, balanced ready-made gallery items
+export const ALL_READY_COMBOS: ReadyComboItem[] = buildBalancedReadyCombos();
 
 // Controlled generator
 export function generateAestheticCombo(
@@ -362,7 +515,7 @@ export function searchAestheticContent(query: string): {
   emojis: { char: string; vibeName: string }[];
   symbols: { char: string; vibeName: string }[];
 } {
-  const clean = query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const clean = normalizeSearchText(query);
   if (!clean) {
     return {
       combos: ALL_READY_COMBOS,
@@ -371,8 +524,11 @@ export function searchAestheticContent(query: string): {
     };
   }
 
-  // Check color palette match
-  const matchedPalette = AESTHETIC_COLOR_PALETTES.find(p => p.id === clean || p.name.toLowerCase() === clean);
+  // Check color palette match (including lila -> morado)
+  const paletteQuery = clean === 'lila' || clean === 'purpura' ? 'morado' : clean;
+  const matchedPalette = AESTHETIC_COLOR_PALETTES.find(
+    p => p.id === paletteQuery || normalizeSearchText(p.name) === paletteQuery
+  );
   if (matchedPalette) {
     const colorCombos: ReadyComboItem[] = matchedPalette.combos.map((combo, idx) => ({
       id: `color-${matchedPalette.id}-${idx}`,
@@ -388,20 +544,30 @@ export function searchAestheticContent(query: string): {
     };
   }
 
-  // General tag / vibe / character search
+  // Match characters whose Spanish aliases match the query
+  const aliasMatchedChars = new Set<string>();
+  for (const [char, aliases] of Object.entries(EMOJI_SEARCH_ALIASES)) {
+    if (aliases.some(alias => normalizeSearchText(alias).includes(clean))) {
+      aliasMatchedChars.add(char);
+    }
+  }
+
+  // General tag / vibe / character / alias search
   const matchedVibes = AESTHETIC_VIBES.filter(v =>
     v.id.includes(clean) ||
-    v.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(clean) ||
-    v.tags.some(t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(clean))
+    normalizeSearchText(v.name).includes(clean) ||
+    v.tags.some(t => normalizeSearchText(t).includes(clean))
   );
 
   const matchedVibeIds = new Set(matchedVibes.map(v => v.id));
 
-  const filteredCombos = ALL_READY_COMBOS.filter(item =>
-    matchedVibeIds.has(item.vibe) ||
-    item.combo.includes(clean) ||
-    item.tags.some(t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(clean))
-  );
+  const filteredCombos = ALL_READY_COMBOS.filter(item => {
+    if (matchedVibeIds.has(item.vibe)) return true;
+    if (item.combo.includes(clean)) return true;
+    if (item.tags.some(t => normalizeSearchText(t).includes(clean))) return true;
+    const tokens = item.combo.split(' ').filter(Boolean);
+    return tokens.some(tok => aliasMatchedChars.has(tok));
+  });
 
   const matchedEmojis: { char: string; vibeName: string }[] = [];
   const matchedSymbols: { char: string; vibeName: string }[] = [];
@@ -412,10 +578,14 @@ export function searchAestheticContent(query: string): {
       vibe.symbols.forEach(s => matchedSymbols.push({ char: s, vibeName: vibe.name }));
     } else {
       vibe.emojis.forEach(e => {
-        if (e.includes(clean)) matchedEmojis.push({ char: e, vibeName: vibe.name });
+        if (e.includes(clean) || aliasMatchedChars.has(e)) {
+          matchedEmojis.push({ char: e, vibeName: vibe.name });
+        }
       });
       vibe.symbols.forEach(s => {
-        if (s.includes(clean)) matchedSymbols.push({ char: s, vibeName: vibe.name });
+        if (s.includes(clean) || aliasMatchedChars.has(s)) {
+          matchedSymbols.push({ char: s, vibeName: vibe.name });
+        }
       });
     }
   });

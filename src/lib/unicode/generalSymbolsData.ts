@@ -560,8 +560,77 @@ export const READY_COMBOS: ReadyCombo[] = [
   { id: 'rc-30', combo: '⟡ ── ⟡ ── ⟡', name: 'Diamantes en Línea', category: 'separador' },
 ];
 
+export const TEXT_SYMBOL_CATEGORIES: ReadonlySet<MasterSymbolCategory> = new Set([
+  'aesthetic',
+  'corazones',
+  'estrellas',
+  'flores',
+  'lunas',
+  'flechas',
+  'coronas',
+  'marcos',
+  'separadores',
+  'gaming',
+  'musica',
+  'marcas',
+  'zodiaco',
+  'matematicos',
+]);
+
+export const EMOJI_SYMBOL_CATEGORIES: ReadonlySet<MasterSymbolCategory> = new Set([
+  'emojis',
+  'caras',
+  'manos',
+  'animales',
+  'comida',
+  'deportes',
+  'transporte',
+  'banderas',
+]);
+
+export function getBalancedTextSymbols(): GeneralSymbol[] {
+  const priorityOrder: MasterSymbolCategory[] = [
+    'corazones',
+    'estrellas',
+    'flechas',
+    'marcas',
+    'aesthetic',
+    'flores',
+    'lunas',
+    'coronas',
+    'marcos',
+    'separadores',
+    'gaming',
+    'musica',
+    'zodiaco',
+    'matematicos',
+  ];
+
+  const buckets = priorityOrder.map(cat =>
+    GENERAL_SYMBOLS.filter(item => item.category === cat)
+  );
+  const maxLen = Math.max(...buckets.map(b => b.length), 0);
+  const result: GeneralSymbol[] = [];
+
+  for (let i = 0; i < maxLen; i++) {
+    for (const bucket of buckets) {
+      if (bucket[i]) result.push(bucket[i]);
+    }
+  }
+
+  return result;
+}
+
+export function getEmojiSymbols(): GeneralSymbol[] {
+  return GENERAL_SYMBOLS.filter(item => EMOJI_SYMBOL_CATEGORIES.has(item.category));
+}
+
+export function getKaomojiSymbols(): GeneralSymbol[] {
+  return GENERAL_SYMBOLS.filter(item => item.category === 'kaomoji');
+}
+
 export function searchMasterSymbols(query: string, category: MasterSymbolCategory): GeneralSymbol[] {
-  const clean = query.trim().toLowerCase();
+  const clean = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   return GENERAL_SYMBOLS.filter(item => {
     const matchesCategory = category === 'todos' || item.category === category;
@@ -569,8 +638,8 @@ export function searchMasterSymbols(query: string, category: MasterSymbolCategor
     if (!clean) return true;
 
     const charMatch = item.char.toLowerCase().includes(clean);
-    const nameMatch = item.name.toLowerCase().includes(clean);
-    const tagMatch = item.tags.some(t => t.toLowerCase().includes(clean));
+    const nameMatch = item.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(clean);
+    const tagMatch = item.tags.some(t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(clean));
 
     return charMatch || nameMatch || tagMatch;
   });

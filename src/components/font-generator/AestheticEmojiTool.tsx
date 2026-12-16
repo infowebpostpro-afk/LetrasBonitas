@@ -19,8 +19,9 @@ type StyleType = 'solo-emojis' | 'emojis-simbolos';
 export const AestheticEmojiTool: React.FC = () => {
   // Navigation & Filtering
   const [activeTab, setActiveTab] = useState<ToolTab>('combinaciones');
-  const [selectedVibe, setSelectedVibe] = useState<AestheticVibeId | 'todos'>('coquette');
+  const [selectedVibe, setSelectedVibe] = useState<AestheticVibeId | 'todos'>('todos');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState<number>(12);
 
   // Generator State
   const [comboLength, setComboLength] = useState<LengthOption>(3);
@@ -169,11 +170,26 @@ export const AestheticEmojiTool: React.FC = () => {
     return ALL_READY_COMBOS.filter(c => c.vibe === selectedVibe);
   }, [searchQuery, searchResults, selectedVibe]);
 
+  // Reset visible count when filter or search changes
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [selectedVibe, searchQuery]);
+
   // Curated individual emojis
   const displayedEmojis = useMemo(() => {
     if (searchQuery) return searchResults.emojis;
     if (selectedVibe === 'todos') {
-      return AESTHETIC_VIBES.flatMap(v => v.emojis.map(char => ({ char, vibeName: v.name })));
+      const seen = new Set<string>();
+      const list: { char: string; vibeName: string }[] = [];
+      for (const v of AESTHETIC_VIBES) {
+        for (const char of v.emojis) {
+          if (!seen.has(char)) {
+            seen.add(char);
+            list.push({ char, vibeName: v.name });
+          }
+        }
+      }
+      return list;
     }
     const vibe = AESTHETIC_VIBES.find(v => v.id === selectedVibe);
     return vibe ? vibe.emojis.map(char => ({ char, vibeName: vibe.name })) : [];
@@ -183,7 +199,17 @@ export const AestheticEmojiTool: React.FC = () => {
   const displayedSymbols = useMemo(() => {
     if (searchQuery) return searchResults.symbols;
     if (selectedVibe === 'todos') {
-      return AESTHETIC_VIBES.flatMap(v => v.symbols.map(char => ({ char, vibeName: v.name })));
+      const seen = new Set<string>();
+      const list: { char: string; vibeName: string }[] = [];
+      for (const v of AESTHETIC_VIBES) {
+        for (const char of v.symbols) {
+          if (!seen.has(char)) {
+            seen.add(char);
+            list.push({ char, vibeName: v.name });
+          }
+        }
+      }
+      return list;
     }
     const vibe = AESTHETIC_VIBES.find(v => v.id === selectedVibe);
     return vibe ? vibe.symbols.map(char => ({ char, vibeName: vibe.name })) : [];
@@ -345,7 +371,7 @@ export const AestheticEmojiTool: React.FC = () => {
             {isCustomizing ? currentCustomComboString : generatedCombo}
           </span>
           <span style={{ fontSize: '0.75rem', color: 'var(--color-muted)' }}>
-            Estética: {currentVibeData ? currentVibeData.name : 'Personalizada'}
+            Estética: {currentVibeData ? currentVibeData.name : 'Todas (mixta)'}
           </span>
         </div>
 
@@ -596,8 +622,9 @@ export const AestheticEmojiTool: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '0.75rem' }}>
-              {displayedCombos.map(item => {
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '0.75rem' }}>
+                {displayedCombos.slice(0, visibleCount).map(item => {
                 const isCopied = copiedItem === item.combo;
                 const isFav = favorites.includes(item.combo);
 
@@ -684,7 +711,21 @@ export const AestheticEmojiTool: React.FC = () => {
                   </div>
                 );
               })}
-            </div>
+              </div>
+
+              {displayedCombos.length > visibleCount && (
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1.25rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(prev => prev + 12)}
+                    className="btn btn--outline"
+                    style={{ fontWeight: 700, padding: '0.6rem 1.4rem' }}
+                  >
+                    Ver más combinaciones ({displayedCombos.length - visibleCount} más)
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </section>
       )}

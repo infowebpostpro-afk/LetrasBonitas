@@ -3,18 +3,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { AestheticEmojiTool } from '@/components/font-generator/AestheticEmojiTool';
+import { QuickCopyChip, BioCopyCard } from '@/components/font-generator/QuickCopyCard';
 
 export const metadata: Metadata = {
-  title: 'Emojis Aesthetic para Copiar y Pegar | LetrasBonitas',
+  title: 'Emojis Aesthetic para Copiar y Pegar 🎀 + Combos',
   description:
-    'Crea combinaciones de emojis aesthetic, explora estilos coquette, soft, dark, celestial y más, personaliza tu favorita y cópiala fácilmente.',
+    'Copia emojis aesthetic 🎀, crea combinaciones coquette, cute y dark o personaliza tus combos con nuestro generador para Instagram, TikTok y WhatsApp.',
   alternates: {
     canonical: 'https://letrasbonits.com/emojis/aesthetic/',
   },
   openGraph: {
-    title: 'Emojis Aesthetic y Combinaciones | LetrasBonitas',
+    title: 'Emojis Aesthetic para Copiar y Pegar 🎀 + Combos',
     description:
-      'Explora emojis aesthetic por estilo, crea combinaciones, personalízalas y copia tu favorita.',
+      'Copia emojis aesthetic 🎀, crea combinaciones coquette, cute y dark o personaliza tus combos con nuestro generador para Instagram, TikTok y WhatsApp.',
     url: 'https://letrasbonits.com/emojis/aesthetic/',
     siteName: 'LetrasBonitas',
     locale: 'es_ES',
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Emojis Aesthetic para Copiar y Pegar | LetrasBonitas',
+    title: 'Emojis Aesthetic para Copiar y Pegar 🎀 + Combos',
     description:
-      'Generador y combinaciones de emojis aesthetic: coquette, soft, dark, celestial y Y2K.',
+      'Copia emojis aesthetic 🎀, crea combinaciones coquette, cute y dark o personaliza tus combos con nuestro generador para Instagram, TikTok y WhatsApp.',
   },
 };
 
@@ -38,7 +39,7 @@ export default function AestheticEmojisPage() {
         url: 'https://letrasbonits.com/emojis/aesthetic/',
         name: 'Emojis Aesthetic para Copiar y Pegar',
         description:
-          'Crea combinaciones de emojis aesthetic, explora estilos coquette, soft, dark, celestial y más, personaliza tu favorita y cópiala fácilmente.',
+          'Copia emojis aesthetic 🎀, crea combinaciones coquette, cute y dark o personaliza tus combos con nuestro generador para Instagram, TikTok y WhatsApp.',
         isPartOf: {
           '@type': 'WebSite',
           name: 'LetrasBonitas',
@@ -108,13 +109,41 @@ export default function AestheticEmojisPage() {
             Emojis Aesthetic para <span className="gradient-text-cyan">Copiar y Pegar</span>
           </h1>
           <p className="hero-saas__lead">
-            Crea combinaciones de emojis por estética, explora estilos coquette, soft, dark, celestial y Y2K, personalízalas en el editor y copia tu favorita con un toque.
+            Encuentra emojis aesthetic para copiar y pegar, desde lazos coquette y corazones hasta combinaciones cute, dark, minimalistas y Y2K. Elige tu estilo favorito, mezcla emojis con símbolos decorativos y crea un combo personalizado para Instagram, TikTok o WhatsApp.
           </p>
         </div>
       </header>
 
       {/* ═══ PRIMARY INTERACTIVE TOOL ═══ */}
       <AestheticEmojiTool />
+
+      {/* ═══ COMPACT COPY-AND-PASTE GUIDE ═══ */}
+      <section className="prose-card mb-8" aria-labelledby="how-to-copy-title">
+        <h2 id="how-to-copy-title" className="text-lg font-extrabold text-slate-900 mt-0 mb-3">
+          ¿Cómo copiar y pegar emojis aesthetic?
+        </h2>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 list-none p-0 m-0 mb-3">
+          {[
+            'Elige una estética, un color o busca un emoji específico.',
+            'Pulsa Copiar para guardar una combinación en el portapapeles.',
+            'Si quieres cambiar algún elemento, selecciona Personalizar.',
+            'Abre Instagram, TikTok, WhatsApp u otra aplicación y pega el resultado en un campo de texto compatible.',
+          ].map((step, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed"
+            >
+              <span className="w-5 h-5 rounded-full bg-indigo-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                {idx + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="text-xs text-slate-600 m-0">
+          En Android y iPhone, mantén pulsado el campo de texto y selecciona Pegar. En una computadora, utiliza Ctrl + V en Windows o Cmd + V en Mac.
+        </p>
+      </section>
 
       {/* ═══ SILO NAVIGATION CALLOUT ═══ */}
       <div className="prose-card mb-8">
@@ -167,12 +196,19 @@ export default function AestheticEmojisPage() {
       <article className="prose-section" aria-label="Guía completa sobre combinaciones de emojis aesthetic">
         {/* Intro */}
         <section className="prose-card">
-          <h2>Emojis Aesthetic para Copiar y Pegar</h2>
+          <h2>¿Qué son los emojis aesthetic?</h2>
           <p>
-            Encontrar un emoji bonito es fácil. Conseguir que varios emojis se vean bien juntos puede ser más complicado. Una combinación puede sentirse suave, romántica, oscura o minimalista cuando sus elementos comparten una idea visual, pero también puede verse desordenada si mezclas demasiados estilos sin intención.
+            Los emojis aesthetic son emojis y combinaciones decorativas que se eligen por su apariencia, color o temática. Se utilizan para personalizar biografías, nombres de perfil, publicaciones y mensajes. Puedes combinar elementos como 🎀, 🌸, 🤍 y ✨ para conseguir un estilo delicado, o utilizar 🖤, 🌙 y 🥀 para crear una estética oscura.
           </p>
           <p>
-            Nuestro generador de emojis aesthetic te permite elegir una estética, explorar combinaciones preparadas y crear la tuya. Puedes cambiar los elementos, añadir símbolos decorativos cuando quieras y copiar el resultado para usarlo en una bio, caption, mensaje o perfil.
+            No necesitas instalar un teclado especial. Con nuestro generador de emojis aesthetic puedes elegir una categoría, explorar combinaciones preparadas y copiar tu selección directamente. También puedes utilizarlo como conversor de emojis aesthetic, en el sentido de crear y personalizar combinaciones, sin cambiar el significado de los caracteres.
+          </p>
+          <p>
+            Si prefieres utilizar emojis individuales, explora nuestra colección de{' '}
+            <Link href="/emojis/bonitos/" className="text-indigo-600 hover:underline font-semibold">
+              emojis bonitos
+            </Link>
+            .
           </p>
         </section>
 
@@ -332,6 +368,29 @@ export default function AestheticEmojisPage() {
           <p>
             También puedes utilizar un único símbolo decorativo junto a un emoji: <code>⋆ 🌙</code>, <code>♡ 🎀</code>, <code>✦ 🤍</code>. Para una bio pequeña o una línea de texto corta, una composición simple puede resultar más clara que una cadena larga.
           </p>
+
+          <h3>Emojis aesthetic kawaii y cute</h3>
+          <p>
+            El estilo kawaii se caracteriza por elementos tiernos, expresiones alegres y detalles pequeños. Los ositos, conejos, fresas, corazones y flores son buenas opciones para crear combinaciones dulces.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3">
+            {['🐰 🍓 🩷', '🐱 🌸 🎀', '🐻 🍯 ✨', '🐥 🧸 🌷'].map(combo => (
+              <QuickCopyChip key={combo} text={combo} />
+            ))}
+          </div>
+          <p>
+            Prueba estas combinaciones en mensajes, nombres de perfil o publicaciones con una temática alegre.
+          </p>
+
+          <h3>Emojis aesthetic baddie</h3>
+          <p>
+            Si prefieres una estética más llamativa, combina elementos relacionados con moda, seguridad y brillo. Los corazones negros, las gafas de sol y los destellos pueden ayudarte a conseguir un estilo con más contraste.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3">
+            {['🕶️ 🖤 💋', '💅 💎 ✨', '🐆 👑 🔥', '⭐ 💄 🖤'].map(combo => (
+              <QuickCopyChip key={combo} text={combo} />
+            ))}
+          </div>
         </section>
 
         {/* Section 2: Cómo crear tu propia combinación */}
@@ -432,9 +491,48 @@ export default function AestheticEmojisPage() {
           <p>
             Combinaciones: <code>🌿 🍵 🍃</code>, <code>🍀 🌱 🐢</code>, <code>🍃 🌿 ☁️</code>
           </p>
+
+          <h3>Morado y lila</h3>
+          <p>
+            Los tonos morados y lilas pueden combinarse con elementos nocturnos, flores o detalles brillantes para conseguir una apariencia suave o misteriosa.
+          </p>
+          <p>
+            Emojis: 💜 🪻 🔮 🍇 🦄
+          </p>
+          <p className="mb-2">Combinaciones:</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-3">
+            {['💜 🌙 ✨', '🪻 ☁️ 🤍', '🍇 💜 ⋆'].map(combo => (
+              <QuickCopyChip key={combo} text={combo} />
+            ))}
+          </div>
           <p>
             Los colores visibles pueden cambiar ligeramente según el diseño utilizado por cada plataforma.
           </p>
+        </section>
+
+        {/* Section 3b: Combinaciones por temporada */}
+        <section className="prose-card">
+          <h2>Combinaciones de emojis aesthetic por temporada</h2>
+          <p>
+            También puedes elegir emojis según la época del año o el ambiente de una publicación. Las flores funcionan bien para la primavera, mientras que las hojas y el café pueden crear una apariencia otoñal.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
+            {[
+              { title: 'Primavera', combos: ['🌷 🐝 🌸', '🦋 🌱 ☀️', '🌼 🐰 🍃'] },
+              { title: 'Verano', combos: ['🍉 🌞 🐚', '🏝️ 🥥 🌊', '🕶️ 🍓 ☀️'] },
+              { title: 'Otoño', combos: ['🍁 ☕ 📖', '🍂 🕯️ 🤎', '🧣 🍄 🌰'] },
+              { title: 'Invierno', combos: ['❄️ ☕ 🤍', '⛄ 🧣 🩵', '🌨️ 🧤 ✨'] },
+            ].map(season => (
+              <div key={season.title} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 className="text-sm font-bold text-slate-900 mt-0 mb-2">{season.title}</h3>
+                <div className="flex flex-col gap-2">
+                  {season.combos.map(combo => (
+                    <QuickCopyChip key={combo} text={combo} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Section 4: Diferencia entre emojis y símbolos */}
@@ -453,23 +551,110 @@ export default function AestheticEmojisPage() {
             También existen kaomoji y composiciones de caracteres, que forman otra categoría de expresión visual.
           </p>
           <p>
-            Esta diferencia importa porque cada tipo de carácter puede representarse de manera distinta. Por eso nuestra herramienta separa Emojis y Símbolos dentro del editor. Puedes combinarlos cuando quieras, pero no necesitamos llamarlos a todos emojis. Si buscas colecciones completas de caracteres decorativos, visita nuestra sección de <Link href="/simbolos/aesthetic/" className="text-indigo-600 hover:underline font-semibold">símbolos aesthetic</Link>.
+            Esta diferencia importa porque cada tipo de carácter puede representarse de manera distinta. Por eso nuestra herramienta separa Emojis y Símbolos dentro del editor. Puedes combinarlos cuando quieras, pero no necesitamos llamarlos a todos emojis.
+          </p>
+
+          <h3>Kaomoji y emoticones aesthetic para copiar</h3>
+          <p>
+            Además de los emojis de colores, puedes decorar tus mensajes con kaomoji. Son expresiones creadas mediante caracteres de texto que representan caras, emociones o pequeños dibujos.
+          </p>
+          <p className="mb-2">Algunas opciones son:</p>
+          <div className="flex flex-wrap gap-2 my-3">
+            {['(˶ᵔ ᵕ ᵔ˶)', '(｡•́‿•̀｡)', '(◕‿◕) ♡', '(˘ᵕ˘) ✧', 'ʕ•ᴥ•ʔ'].map(kaomoji => (
+              <QuickCopyChip key={kaomoji} text={kaomoji} />
+            ))}
+          </div>
+          <p>
+            Puedes utilizar un kaomoji junto a un emoji, por ejemplo: <code>(˶ᵔ ᵕ ᵔ˶) 🌷</code>, o combinar caracteres como <code>♡</code>, <code>⋆</code> y <code>✦</code> para decorar una frase.
+          </p>
+          <p>
+            Para explorar más adornos de texto, visita nuestra colección de{' '}
+            <Link href="/simbolos/aesthetic/" className="text-indigo-600 hover:underline font-semibold">
+              símbolos aesthetic
+            </Link>
+            .
           </p>
         </section>
 
-        {/* Section 5: Ideas para usar emojis aesthetic */}
+        {/* Section 5: Emojis aesthetic para Instagram, TikTok y WhatsApp */}
         <section className="prose-card">
-          <h2>Ideas para usar emojis aesthetic</h2>
+          <h2>Emojis aesthetic para Instagram, TikTok y WhatsApp</h2>
           <p>
-            Una buena combinación depende también del lugar donde vas a utilizarla.
+            Una combinación de emojis puede ayudarte a expresar el estilo de tu perfil sin llenar toda la pantalla de caracteres. Elige elementos que tengan relación con el contenido que publicas y deja espacio suficiente para que el texto sea fácil de leer.
           </p>
 
-          <h3>Bios</h3>
+          <h3>Emojis aesthetic para bio de Instagram</h3>
           <p>
-            En una bio normalmente hay poco espacio, así que una combinación corta puede ser suficiente.
+            Puedes colocar una combinación al principio o al final de tu biografía de Instagram. También puedes utilizar un emoji diferente para separar tus intereses, actividades o frases favoritas.
           </p>
           <p>
-            Por ejemplo: <code>🌙 ✨ 🪐</code>, <code>🎀 🤍 🩰</code>, <code>📚 ☕ 🕯️</code>. Puedes colocarla al principio, al final o entre secciones de texto. Evita depender únicamente de decoración para comunicar información importante.
+            Aquí tienes algunas ideas de biografías aesthetic listas para copiar y personalizar.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-3">
+            <BioCopyCard
+              title="Coquette"
+              bio={'୨୧ 🌷 pequeños momentos\n🎀 creando recuerdos\n🤍 flores y días tranquilos'}
+            />
+            <BioCopyCard
+              title="Minimalista"
+              bio={'☁️ viviendo a mi ritmo\n⋆ menos ruido, más calma'}
+            />
+            <BioCopyCard
+              title="Creativa"
+              bio={'🎧 ideas y creatividad\n📸 momentos de mi vida\n✨ siempre aprendiendo'}
+            />
+            <BioCopyCard
+              title="Naturaleza"
+              bio={'🌿 días al aire libre\n🌻 disfrutando lo sencillo\n🐚 buscando nuevos caminos'}
+            />
+            <BioCopyCard
+              title="Dark academia"
+              bio={'📚 historias por descubrir\n☕ café y páginas\n🕯️ noches de lectura'}
+            />
+          </div>
+          <p>
+            Si también quieres cambiar la apariencia de las palabras de tu perfil, utiliza nuestro generador de{' '}
+            <Link href="/letras-para-instagram/letras-para-bio/" className="text-indigo-600 hover:underline font-semibold">
+              letras para bio de Instagram
+            </Link>
+            .
+          </p>
+
+          <h3>Emojis aesthetic para TikTok</h3>
+          <p>
+            Utiliza combinaciones relacionadas con la temática de tus videos. Por ejemplo, una cuenta de fotografía puede utilizar 📸 ✨ 🌙, mientras que una cuenta de moda puede probar 🎀 🪞 🩰.
+          </p>
+          <p className="mb-2">Ideas listas para copiar:</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3">
+            {[
+              '🎬 ✨ creando historias',
+              '🎧 ⋆ nuevos videos',
+              '📸 🌷 momentos favoritos',
+              '🪩 💿 vibes retro',
+            ].map(idea => (
+              <QuickCopyChip key={idea} text={idea} />
+            ))}
+          </div>
+          <p>
+            Recuerda que el nombre de perfil y el nombre de usuario no siempre admiten los mismos caracteres.
+          </p>
+
+          <h3>Emojis aesthetic para WhatsApp</h3>
+          <p>
+            Los emojis aesthetic también pueden utilizarse para decorar estados, mensajes y nombres de contactos.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3">
+            {[
+              '🌙 ☁️ buenas noches',
+              '🌻 ☀️ un nuevo día',
+              '🍃 🤍 un momento de calma',
+              '🎀 ✨ pequeños detalles',
+            ].map(idea => (
+              <QuickCopyChip key={idea} text={idea} />
+            ))}
+          </div>
+          <p>
+            Puedes copiar cualquiera de estas frases o sustituir el texto por tus propias palabras.
           </p>
 
           <h3>Captions</h3>
@@ -506,6 +691,24 @@ export default function AestheticEmojisPage() {
           <p>
             Los símbolos de texto funcionan de otra manera. Su apariencia depende de la fuente y del soporte disponible en el dispositivo o aplicación. Esto significa que una combinación puede verse ligeramente diferente después de pegarla. Si la apariencia exacta es importante, comprueba el resultado en la aplicación donde vas a utilizarlo.
           </p>
+          <p>
+            Algunos caracteres pueden mostrarse como un emoji de color o como un símbolo de texto.{' '}
+            <a
+              href="https://unicode.org/faq/emoji_dingbats.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-indigo-600 hover:underline font-semibold"
+            >
+              Unicode
+            </a>{' '}
+            utiliza selectores de variación para solicitar determinadas formas de presentación. Por ejemplo, ☀ y ☀️ pueden tener una apariencia diferente según la aplicación o el dispositivo.
+          </p>
+          <p>
+            Si un emoji se muestra como un cuadro vacío, prueba a actualizar tu dispositivo o elige un emoji más conocido. Para una biografía que debe verse correctamente en distintos móviles, utiliza combinaciones sencillas y comprueba su apariencia antes de guardar los cambios.
+          </p>
+          <p>
+            No elimines los selectores de variación ni los caracteres invisibles que forman parte de una secuencia de emoji válida al copiar o editar una combinación.
+          </p>
         </section>
 
         {/* Section 7: Solución de problemas */}
@@ -536,15 +739,27 @@ export default function AestheticEmojisPage() {
             {[
               {
                 q: '¿Qué son los emojis aesthetic?',
-                a: '"Emojis aesthetic" es una forma informal de describir emojis y combinaciones elegidos para crear una apariencia o ambiente visual concreto. No es una categoría oficial de Unicode.',
+                a: 'Son emojis y combinaciones decorativas elegidos por su apariencia, color o temática. Algunos ejemplos son 🎀🌷🤍, 🌙✨🪐 y 🖤🥀🌑. Se utilizan para personalizar biografías, publicaciones, perfiles y mensajes.',
               },
               {
-                q: '¿Cómo copiar emojis aesthetic?',
-                a: 'Elige una combinación y pulsa Copiar. Después puedes pegar los caracteres desde el portapapeles en un campo de texto compatible.',
+                q: '¿Cómo copiar y pegar emojis aesthetic?',
+                a: 'Elige una combinación del generador y pulsa Copiar. Después abre la aplicación donde quieres utilizarla, mantén pulsado el campo de texto y selecciona Pegar.',
               },
               {
-                q: '¿Puedo crear mi propia combinación?',
-                a: 'Sí. Elige una estética en el generador, crea una combinación y pulsa Personalizar para añadir, eliminar o reorganizar elementos.',
+                q: '¿Cómo crear mi propia combinación de emojis aesthetic?',
+                a: 'Selecciona una estética y un tamaño en el generador. Pulsa Personalizar para añadir, eliminar o reorganizar los emojis y símbolos. Cuando estés conforme con el resultado, copia la combinación.',
+              },
+              {
+                q: '¿Puedo usar emojis aesthetic en mi nombre de usuario de Instagram?',
+                a: 'No todos los campos de Instagram admiten emojis. Normalmente puedes utilizarlos en la biografía, las publicaciones y el nombre para mostrar, pero el nombre de usuario tiene restricciones adicionales. Comprueba el campo antes de guardar.',
+              },
+              {
+                q: '¿Los emojis aesthetic se ven igual en iPhone y Android?',
+                a: 'No necesariamente. Aunque se copie el mismo carácter Unicode, Apple, Google y otros fabricantes pueden representarlo con diseños diferentes.',
+              },
+              {
+                q: '¿Qué emojis aesthetic puedo combinar con corazones?',
+                a: 'Puedes combinar corazones blancos con nubes y palomas, como 🤍☁️🕊️, o corazones rosas con flores y lazos, como 🩷🌷🎀. Para una estética oscura, prueba 🖤🌙🥀.',
               },
               {
                 q: '¿Cuáles son buenos emojis aesthetic?',

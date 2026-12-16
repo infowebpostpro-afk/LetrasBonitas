@@ -5,16 +5,16 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { SimbolosWorkspaceTool } from '@/components/font-generator/SimbolosWorkspaceTool';
 
 export const metadata: Metadata = {
-  title: 'Símbolos para Copiar y Pegar ♡ ★ ✦ → | LetrasBonitas',
+  title: 'Símbolos para Copiar y Pegar ♡ ★ ✓ → | Todos los Tipos',
   description:
-    'Encuentra símbolos bonitos para copiar y pegar. Busca corazones, estrellas, flechas, flores y más, o crea tu propia combinación en segundos.',
+    'Encuentra símbolos para copiar y pegar: corazones, estrellas, flechas, checks y caracteres especiales. Busca, combina y copia tus favoritos con un clic.',
   alternates: {
     canonical: 'https://letrasbonits.com/simbolos/',
   },
   openGraph: {
-    title: 'Símbolos para Copiar y Pegar | LetrasBonitas',
+    title: 'Símbolos para Copiar y Pegar ♡ ★ ✓ → | Todos los Tipos',
     description:
-      'Explora símbolos, busca por categoría, combina tus favoritos y copia el resultado con un toque.',
+      'Encuentra símbolos para copiar y pegar: corazones, estrellas, flechas, checks y caracteres especiales. Busca, combina y copia tus favoritos con un clic.',
     url: 'https://letrasbonits.com/simbolos/',
     siteName: 'LetrasBonitas',
     locale: 'es_ES',
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Símbolos para Copiar y Pegar ♡ ★ ✦ → | LetrasBonitas',
+    title: 'Símbolos para Copiar y Pegar ♡ ★ ✓ → | Todos los Tipos',
     description:
-      'Biblioteca de símbolos para copiar y pegar, buscador por categorías y constructor de combinaciones.',
+      'Encuentra símbolos para copiar y pegar: corazones, estrellas, flechas, checks y caracteres especiales. Busca, combina y copia tus favoritos con un clic.',
   },
 };
 
@@ -38,7 +38,7 @@ export default function SimbolosPage() {
         url: 'https://letrasbonits.com/simbolos/',
         name: 'Símbolos para Copiar y Pegar',
         description:
-          'Explora símbolos para copiar y pegar, busca por categoría, combina tus favoritos y crea decoraciones para nombres y texto.',
+          'Encuentra símbolos para copiar y pegar: corazones, estrellas, flechas, checks y caracteres especiales. Busca, combina y copia tus favoritos con un clic.',
         isPartOf: {
           '@type': 'WebSite',
           name: 'LetrasBonitas',
@@ -139,7 +139,7 @@ export default function SimbolosPage() {
             Símbolos para <span className="gradient-text-cyan">Copiar y Pegar</span>
           </h1>
           <p className="hero-saas__lead">
-            Explora y copia símbolos bonitos, emojis, corazones, estrellas y flechas. Haz clic en cualquier símbolo para copiarlo al instante.
+            Encuentra símbolos para copiar y pegar con un solo clic: corazones ♡, estrellas ★, flechas →, marcas de verificación ✓ y caracteres especiales. Busca por nombre o categoría y combina tus símbolos favoritos para decorar nombres, mensajes y cualquier texto compatible.
           </p>
         </div>
       </header>
