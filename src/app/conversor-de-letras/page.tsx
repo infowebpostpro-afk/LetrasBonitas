@@ -201,11 +201,11 @@ export default function ConversorDeLetrasPage() {
           <h2>¿Cómo funciona el conversor de letras?</h2>
           <p>El funcionamiento es sencillo:</p>
           <ol className="list-decimal pl-6 space-y-1 text-slate-700">
-            <li>1. Escribe o pega tu texto en el conversor.</li>
-            <li>2. Explora los diferentes estilos disponibles.</li>
-            <li>3. Encuentra el resultado que mejor se adapte a lo que buscas.</li>
-            <li>4. Pulsa <strong>Copiar</strong>.</li>
-            <li>5. Pega el texto donde quieras utilizarlo.</li>
+            <li>Escribe o pega tu texto en el conversor.</li>
+            <li>Explora los diferentes estilos disponibles.</li>
+            <li>Encuentra el resultado que mejor se adapte a lo que buscas.</li>
+            <li>Pulsa <strong>Copiar</strong>.</li>
+            <li>Pega el texto donde quieras utilizarlo.</li>
           </ol>
           <p>
             Puedes probar con una palabra, un nombre, una frase completa o varias líneas.
@@ -320,11 +320,11 @@ export default function ConversorDeLetrasPage() {
           <h2>¿Cómo copiar las letras?</h2>
           <p>El proceso es rápido:</p>
           <ol className="list-decimal pl-6 space-y-1 text-slate-700">
-            <li>1. Escribe tu texto.</li>
-            <li>2. Busca el estilo que te guste.</li>
-            <li>3. Pulsa <strong>Copiar</strong>.</li>
-            <li>4. Abre la aplicación o sitio donde quieras usarlo.</li>
-            <li>5. Pega el texto.</li>
+            <li>Escribe tu texto.</li>
+            <li>Busca el estilo que te guste.</li>
+            <li>Pulsa <strong>Copiar</strong>.</li>
+            <li>Abre la aplicación o sitio donde quieras usarlo.</li>
+            <li>Pega el texto.</li>
           </ol>
           <p>
             No necesitas seleccionar manualmente cada carácter.
