@@ -344,6 +344,19 @@ export default function NombresParaFreeFirePage() {
                     </p>
                   </div>
                 </Link>
+
+                <Link href="/attitude-free-fire-nicknames/" className="internal-link-card">
+                  <div className="internal-link-card__icon">🔥</div>
+                  <div className="internal-link-card__body">
+                    <div className="internal-link-card__title-row">
+                      <span className="internal-link-card__title">Attitude Free Fire Nicknames</span>
+                      <span className="internal-link-card__arrow">→</span>
+                    </div>
+                    <p className="internal-link-card__desc">
+                      Colección de nicks con actitud, estilo competitivo y combinaciones listas para copiar.
+                    </p>
+                  </div>
+                </Link>
               </div>
             </div>
 

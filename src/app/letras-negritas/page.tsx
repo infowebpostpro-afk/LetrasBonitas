@@ -5,25 +5,25 @@ import { HubFontGenerator } from "@/components/font-generator/HubFontGenerator";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Letras Negritas para Copiar y Pegar - Texto en Negrita",
+    title: "Letras Negritas para Copiar y Pegar — Texto en Negrita",
     description:
-      "Convierte tu texto en negritas Unicode para copiar y pegar en WhatsApp, Instagram y Facebook. Gratis.",
+      "Generador de letras negritas para copiar y pegar gratis. Convierte tu texto en negrita Unicode (bold, cursiva y serif) para WhatsApp, Instagram y TikTok.",
     alternates: {
       canonical: "/letras-negritas/",
     },
     openGraph: {
-      title: "Letras Negritas para Copiar y Pegar - Texto en Negrita",
+      title: "Letras Negritas para Copiar y Pegar — Texto en Negrita",
       description:
-        "Convierte tu texto en negritas Unicode para copiar y pegar en WhatsApp, Instagram y Facebook. Gratis.",
+        "Generador de letras negritas para copiar y pegar gratis. Convierte tu texto en negrita Unicode (bold, cursiva y serif) para WhatsApp, Instagram y TikTok.",
       locale: "es",
       type: "website",
       url: "/letras-negritas/",
     },
     twitter: {
       card: "summary",
-      title: "Letras Negritas para Copiar y Pegar - Texto en Negrita",
+      title: "Letras Negritas para Copiar y Pegar — Texto en Negrita",
       description:
-        "Convierte tu texto en negritas Unicode para copiar y pegar en WhatsApp, Instagram y Facebook. Gratis.",
+        "Generador de letras negritas para copiar y pegar gratis. Convierte tu texto en negrita Unicode (bold, cursiva y serif) para WhatsApp, Instagram y TikTok.",
     },
     robots: {
       index: true,

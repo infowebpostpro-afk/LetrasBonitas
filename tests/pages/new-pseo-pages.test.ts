@@ -24,9 +24,9 @@ describe("New Programmatic SEO Pages", () => {
       name: "Letras Aesthetic",
       route: "/letras-aesthetic/",
       getMetadata: getAestheticMetadata,
-      expectedTitle: "Letras Aesthetic para Copiar y Pegar - Estilos Lindos",
+      expectedTitle: "Letras Aesthetic para Copiar y Pegar — Estilos Bonitos",
       expectedDescription:
-        "Los estilos aesthetic más lindos para tus textos: letras suaves y minimalistas para copiar y pegar gratis.",
+        "Convierte tu texto en letras aesthetic para copiar y pegar gratis. Más de 300 estilos Unicode suaves, minimalistas y bonitos para Instagram, TikTok y bios.",
     },
     {
       name: "Letras Burbuja",
@@ -40,9 +40,9 @@ describe("New Programmatic SEO Pages", () => {
       name: "Letras Negritas",
       route: "/letras-negritas/",
       getMetadata: getNegritasMetadata,
-      expectedTitle: "Letras Negritas para Copiar y Pegar - Texto en Negrita",
+      expectedTitle: "Letras Negritas para Copiar y Pegar — Texto en Negrita",
       expectedDescription:
-        "Convierte tu texto en negritas Unicode para copiar y pegar en WhatsApp, Instagram y Facebook. Gratis.",
+        "Generador de letras negritas para copiar y pegar gratis. Convierte tu texto en negrita Unicode (bold, cursiva y serif) para WhatsApp, Instagram y TikTok.",
     },
     {
       name: "Letras para TikTok",
@@ -56,9 +56,9 @@ describe("New Programmatic SEO Pages", () => {
       name: "Letras para WhatsApp",
       route: "/letras-para-whatsapp/",
       getMetadata: getWhatsAppMetadata,
-      expectedTitle: "Letras para WhatsApp: Estados y Mensajes con Estilo",
+      expectedTitle: "Letras para WhatsApp: Copiar y Pegar Estados y Mensajes",
       expectedDescription:
-        "Dale estilo a tus estados y mensajes de WhatsApp con letras bonitas para copiar y pegar. Gratis.",
+        "Generador de letras para WhatsApp gratis: crea mensajes, nombres y estados con letras bonitas, cursivas y negritas Unicode listas para copiar y pegar.",
     },
     {
       name: "Letras para Facebook",

@@ -762,7 +762,7 @@ export default function ConversorDeLetrasPage() {
             <li><Link href="/letras-para-instagram/">Letras para Instagram</Link> para descubrir opciones orientadas a Instagram.</li>
             <li><Link href="/simbolos/">Símbolos</Link> para encontrar caracteres decorativos y símbolos para copiar.</li>
             <li><Link href="/texto-invisible/">Texto Invisible</Link> para explorar caracteres invisibles y espacios especiales.</li>
-            <li><Link href="/tipos-de-letras/">Tipos de Letras</Link> para descubrir diferentes estilos y formas de letras.</li>
+            <li><Link href="/tipos-de-letras/modelos-de-letras/">Modelos de Letras</Link> para descubrir diferentes estilos y formas de letras.</li>
             <li><Link href="/letras-graffiti/">Letras Graffiti</Link> para estilos inspirados en lettering urbano.</li>
           </ul>
           <p className="highlight-box font-semibold text-center mt-2">

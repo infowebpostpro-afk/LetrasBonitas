@@ -5,25 +5,25 @@ import { HubFontGenerator } from "@/components/font-generator/HubFontGenerator";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Letras para WhatsApp: Estados y Mensajes con Estilo",
+    title: "Letras para WhatsApp: Copiar y Pegar Estados y Mensajes",
     description:
-      "Dale estilo a tus estados y mensajes de WhatsApp con letras bonitas para copiar y pegar. Gratis.",
+      "Generador de letras para WhatsApp gratis: crea mensajes, nombres y estados con letras bonitas, cursivas y negritas Unicode listas para copiar y pegar.",
     alternates: {
       canonical: "/letras-para-whatsapp/",
     },
     openGraph: {
-      title: "Letras para WhatsApp: Estados y Mensajes con Estilo",
+      title: "Letras para WhatsApp: Copiar y Pegar Estados y Mensajes",
       description:
-        "Dale estilo a tus estados y mensajes de WhatsApp con letras bonitas para copiar y pegar. Gratis.",
+        "Generador de letras para WhatsApp gratis: crea mensajes, nombres y estados con letras bonitas, cursivas y negritas Unicode listas para copiar y pegar.",
       locale: "es",
       type: "website",
       url: "/letras-para-whatsapp/",
     },
     twitter: {
       card: "summary",
-      title: "Letras para WhatsApp: Estados y Mensajes con Estilo",
+      title: "Letras para WhatsApp: Copiar y Pegar Estados y Mensajes",
       description:
-        "Dale estilo a tus estados y mensajes de WhatsApp con letras bonitas para copiar y pegar. Gratis.",
+        "Generador de letras para WhatsApp gratis: crea mensajes, nombres y estados con letras bonitas, cursivas y negritas Unicode listas para copiar y pegar.",
     },
     robots: {
       index: true,

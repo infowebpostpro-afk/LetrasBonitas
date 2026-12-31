@@ -68,7 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     let priority = 0.4;
     let changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly";
 
-    if (route === "") {
+    if (route === "/") {
       priority = 1.0;
       changeFrequency = "weekly";
     } else if (

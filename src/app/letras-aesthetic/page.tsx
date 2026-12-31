@@ -5,25 +5,25 @@ import { HubFontGenerator } from "@/components/font-generator/HubFontGenerator";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Letras Aesthetic para Copiar y Pegar - Estilos Lindos",
+    title: "Letras Aesthetic para Copiar y Pegar — Estilos Bonitos",
     description:
-      "Los estilos aesthetic más lindos para tus textos: letras suaves y minimalistas para copiar y pegar gratis.",
+      "Convierte tu texto en letras aesthetic para copiar y pegar gratis. Más de 300 estilos Unicode suaves, minimalistas y bonitos para Instagram, TikTok y bios.",
     alternates: {
       canonical: "/letras-aesthetic/",
     },
     openGraph: {
-      title: "Letras Aesthetic para Copiar y Pegar - Estilos Lindos",
+      title: "Letras Aesthetic para Copiar y Pegar — Estilos Bonitos",
       description:
-        "Los estilos aesthetic más lindos para tus textos: letras suaves y minimalistas para copiar y pegar gratis.",
+        "Convierte tu texto en letras aesthetic para copiar y pegar gratis. Más de 300 estilos Unicode suaves, minimalistas y bonitos para Instagram, TikTok y bios.",
       locale: "es",
       type: "website",
       url: "/letras-aesthetic/",
     },
     twitter: {
       card: "summary",
-      title: "Letras Aesthetic para Copiar y Pegar - Estilos Lindos",
+      title: "Letras Aesthetic para Copiar y Pegar — Estilos Bonitos",
       description:
-        "Los estilos aesthetic más lindos para tus textos: letras suaves y minimalistas para copiar y pegar gratis.",
+        "Convierte tu texto en letras aesthetic para copiar y pegar gratis. Más de 300 estilos Unicode suaves, minimalistas y bonitos para Instagram, TikTok y bios.",
     },
     robots: {
       index: true,

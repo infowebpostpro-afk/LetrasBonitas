@@ -35,12 +35,19 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Letras Bonitas",
+    title: "Letras Bonitas para Copiar y Pegar — 300+ Estilos Gratis",
     description:
-      "Generador de letras bonitas con 300+ estilos Unicode. Escribe, copia y pega.",
-    locale: "es",
+      "Generador de letras bonitas con 300+ estilos Unicode. Escribe, copia y pega en Instagram, TikTok, WhatsApp y juegos.",
+    siteName: "LetrasBonitas",
+    locale: "es_ES",
     type: "website",
     url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "Letras Bonitas para Copiar y Pegar — 300+ Estilos Gratis",
+    description:
+      "Generador de letras bonitas con 300+ estilos Unicode. Escribe, copia y pega en Instagram, TikTok, WhatsApp y juegos.",
   },
   robots: {
     index: true,

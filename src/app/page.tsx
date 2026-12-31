@@ -63,6 +63,7 @@ export default function HomePage() {
             "@type": "ListItem",
             position: 1,
             name: "Inicio",
+            item: "https://letrasbonits.com/",
           },
         ],
       },
@@ -292,7 +293,7 @@ export default function HomePage() {
             Las <strong>letras cursivas</strong> son uno de los estilos más buscados cuando las personas quieren crear texto elegante o con apariencia manuscrita. Las cursivas pueden funcionar especialmente bien para nombres, frases, biografías, firmas, perfiles, publicaciones y mensajes.
           </p>
           <p>
-            Si quieres explorar una colección dedicada de estilos cursivos, puedes visitar <a href="/letras-cursivas/">Letras Cursivas</a>. Allí podrás encontrar una experiencia más específica para quienes buscan transformar texto en diferentes estilos cursivos.
+            Si quieres explorar una colección dedicada de estilos cursivos, puedes visitar <Link href="/letras-cursivas/">Letras Cursivas</Link>. Allí podrás encontrar una experiencia más específica para quienes buscan transformar texto en diferentes estilos cursivos.
           </p>
           <h3>¿Qué hace que una letra parezca cursiva?</h3>
           <p>
@@ -307,7 +308,7 @@ export default function HomePage() {
             También puedes utilizar estilos de letras para trabajar con letras individuales. Esto resulta útil cuando buscas una letra concreta para un nombre, un logotipo conceptual, una inicial, un título, un perfil, una decoración o un proyecto creativo.
           </p>
           <p>
-            Si quieres explorar las letras del alfabeto en diferentes estilos, puedes consultar el <a href="/letras-cursivas/abecedario-cursivo/">Abecedario Cursivo</a>. El alfabeto puede ayudarte a comprobar cómo se representa cada letra antes de utilizar un estilo para una palabra completa.
+            Si quieres explorar las letras del alfabeto en diferentes estilos, puedes consultar el <Link href="/letras-cursivas/abecedario-cursivo/">Abecedario Cursivo</Link>. El alfabeto puede ayudarte a comprobar cómo se representa cada letra antes de utilizar un estilo para una palabra completa.
           </p>
         </section>
 
@@ -321,7 +322,7 @@ export default function HomePage() {
             No existe un único estilo que pueda considerarse elegante. Algunas personas prefieren una cursiva fina y discreta. Otras prefieren letras ornamentales con más decoración. Por eso lo mejor es probar varias opciones y elegir según el contexto.
           </p>
           <p>
-            Si buscas una colección centrada específicamente en este estilo, puedes explorar <a href="/letras-cursivas/letras-cursivas-elegantes/">Letras Cursivas Elegantes</a>.
+            Si buscas una colección centrada específicamente en este estilo, puedes explorar <Link href="/letras-cursivas/letras-cursivas-elegantes/">Letras Cursivas Elegantes</Link>.
           </p>
         </section>
 
@@ -346,7 +347,7 @@ export default function HomePage() {
         <section className="prose-card">
           <h2>Conversor de Letras</h2>
           <p>
-            Si lo que quieres es transformar tu propio texto, puedes utilizar nuestro <a href="/conversor-de-letras/">Conversor de Letras</a>. El concepto es simple: introduces texto normal y obtienes diferentes versiones estilizadas que puedes copiar. No necesitas buscar una fuente individual cada vez. Puedes escribir <em>«Mi nombre es Ana»</em> y después comparar diferentes resultados antes de copiar.
+            Si lo que quieres es transformar tu propio texto, puedes utilizar nuestro <Link href="/conversor-de-letras/">Conversor de Letras</Link>. El concepto es simple: introduces texto normal y obtienes diferentes versiones estilizadas que puedes copiar. No necesitas buscar una fuente individual cada vez. Puedes escribir <em>«Mi nombre es Ana»</em> y después comparar diferentes resultados antes de copiar.
           </p>
           <h3>¿Para qué sirve un conversor de letras?</h3>
           <p>Un conversor puede ser útil cuando quieres:</p>
@@ -361,7 +362,7 @@ export default function HomePage() {
             <li>Crear texto para copiar y pegar</li>
           </ul>
           <p>
-            También puedes consultar <a href="/letras-cursivas/letras-cursivas-para-copiar-y-pegar/">Letras para Copiar y Pegar</a> si quieres encontrar diferentes opciones preparadas para copiar.
+            También puedes consultar <Link href="/letras-cursivas/letras-cursivas-para-copiar-y-pegar/">Letras para Copiar y Pegar</Link> si quieres encontrar diferentes opciones preparadas para copiar.
           </p>
         </section>
 
@@ -726,6 +727,76 @@ export default function HomePage() {
                   <span className="internal-link-card__arrow">→</span>
                 </div>
                 <p className="internal-link-card__desc">Estilos de escritura fina, caligrafía y letras decorativas de lujo.</p>
+              </div>
+            </Link>
+            <Link href="/conversor-de-letras/" className="internal-link-card">
+              <div className="internal-link-card__icon">🔄</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Conversor de Letras</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Transforma cualquier palabra o frase en cientos de estilos Unicode.</p>
+              </div>
+            </Link>
+            <Link href="/letras-aesthetic/" className="internal-link-card">
+              <div className="internal-link-card__icon">🌸</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Letras Aesthetic</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Tipografías suaves, minimalistas y bonitas para bios y perfiles.</p>
+              </div>
+            </Link>
+            <Link href="/simbolos/" className="internal-link-card">
+              <div className="internal-link-card__icon">★</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Símbolos para Copiar</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Estrellas, corazones, flechas y signos decorativos listos para pegar.</p>
+              </div>
+            </Link>
+            <Link href="/emojis/" className="internal-link-card">
+              <div className="internal-link-card__icon">✨</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Emojis para Copiar</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Explora y copia emojis aesthetic, bonitos y combinaciones en un clic.</p>
+              </div>
+            </Link>
+            <Link href="/letras-para-instagram/" className="internal-link-card">
+              <div className="internal-link-card__icon">📸</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Letras para Instagram</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Estilos para biografías, nombres de perfil y publicaciones en Instagram.</p>
+              </div>
+            </Link>
+            <Link href="/nombres-para-juegos/" className="internal-link-card">
+              <div className="internal-link-card__icon">🎮</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Nombres para Juegos</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Genera apodos, nicks y nombres para clanes con estilos y símbolos.</p>
+              </div>
+            </Link>
+            <Link href="/texto-invisible/" className="internal-link-card">
+              <div className="internal-link-card__icon">👻</div>
+              <div className="internal-link-card__body">
+                <div className="internal-link-card__title-row">
+                  <span className="internal-link-card__title">Texto Invisible</span>
+                  <span className="internal-link-card__arrow">→</span>
+                </div>
+                <p className="internal-link-card__desc">Copia espacios en blanco y caracteres invisibles Unicode al instante.</p>
               </div>
             </Link>
           </div>
